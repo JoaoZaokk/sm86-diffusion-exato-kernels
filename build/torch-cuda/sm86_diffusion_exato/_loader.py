@@ -4,7 +4,7 @@ from __future__ import annotations
 import ctypes
 from pathlib import Path
 
-_DIR = Path(__file__).resolve().parent
+_DIR = Path(__file__).parent
 _LIB_PATH = _DIR / "libdiffusion_exato_sm86.so"
 _AIA_PATH = _DIR / "libampere_int8_attention.so"
 
