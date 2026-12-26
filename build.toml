@@ -1,0 +1,42 @@
+[general]
+name = "sm86-diffusion-exato-kernels"
+license = "Apache-2.0"
+backends = ["cuda"]
+
+[torch]
+universal = false
+
+[kernel.quant_convrot256]
+backend = "cuda"
+src = ["csrc/quant_vet.cu", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17", "--use_fast_math"]
+
+[kernel.rmsnorm_adaln_quant256]
+backend = "cuda"
+src = ["csrc/produtor.cu", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17", "--use_fast_math", "-DPR_WT=1"]
+
+[kernel.dp_gemm]
+backend = "cuda"
+src = ["csrc/dp_gemm.cu", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17"]
+
+[kernel.qk_rmsrope]
+backend = "cuda"
+src = ["csrc/qk_rmsrope.cu", "csrc/qk_rmsrope_flux.cu", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17"]
+
+[kernel.silu_cat]
+backend = "cuda"
+src = ["csrc/silu_cat.cu", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17"]
+
+[kernel.zimage_exato]
+backend = "cuda"
+src = ["csrc/pos_gate_res.cu", "csrc/pre_mod_quant.cu", "csrc/comum.cuh", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17"]
+
+[kernel.prod_adaln_quant]
+backend = "cuda"
+src = ["csrc/prod_adaln_quant.cu", "csrc/diffusion_exato.h"]
+cuda-flags = ["-O3", "-std=c++17", "--use_fast_math"]

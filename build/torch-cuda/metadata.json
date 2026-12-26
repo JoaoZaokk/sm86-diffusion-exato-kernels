@@ -1,0 +1,11 @@
+{
+  "id": "sm86-diffusion-exato-kernels-torch-cuda",
+  "name": "sm86-diffusion-exato-kernels",
+  "version": 1,
+  "license": "Apache-2.0",
+  "python-depends": [],
+  "backend": {
+    "type": "cuda",
+    "archs": ["8.0", "8.6", "8.9", "9.0", "12.0"]
+  }
+}

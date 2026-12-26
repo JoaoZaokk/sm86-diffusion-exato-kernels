@@ -1,0 +1,43 @@
+"""sm86_diffusion_exato runtime package (pure C ABI CUDA library + pure Triton attention)."""
+from ._cuda_ops import (
+    api_version,
+    quant_convrot256,
+    quant_convrot256_pair,
+    quant_convrot256_situ,
+    rmsnorm_adaln_quant256,
+    dp_int8_gemm,
+    dp_int8_gemm_residual,
+    qk_rmsrope,
+    qk_rmsrope_strided,
+    silu_cat,
+    pos_gate_res,
+    pre_mod_quant,
+    prod_adaln_quant,
+    aia_available,
+    aia_describe,
+    aia_supports,
+    aia_attention,
+)
+from ._triton_attn import auto_attn_pv16, bias_attn_pv16
+
+__all__ = [
+    "api_version",
+    "quant_convrot256",
+    "quant_convrot256_pair",
+    "quant_convrot256_situ",
+    "rmsnorm_adaln_quant256",
+    "dp_int8_gemm",
+    "dp_int8_gemm_residual",
+    "qk_rmsrope",
+    "qk_rmsrope_strided",
+    "silu_cat",
+    "pos_gate_res",
+    "pre_mod_quant",
+    "prod_adaln_quant",
+    "auto_attn_pv16",
+    "bias_attn_pv16",
+    "aia_available",
+    "aia_describe",
+    "aia_supports",
+    "aia_attention",
+]
